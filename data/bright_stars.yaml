@@ -1,0 +1,54 @@
+# Bright stars for Moon close approaches (SPEC §4.2).
+# ICRS positions at epoch J2000.0 with proper motions (Hipparcos, van Leeuwen 2007).
+# pm_ra is mu_alpha * cos(delta). Units: hours, degrees, mas/yr.
+# conj_threshold_deg (optional) overrides CONJ_MOON_STAR_DEG for that object.
+- name: Aldebaran
+  hip: 21421
+  ra_hours: [4, 35, 55.239]
+  dec_degrees: [16, 30, 33.49]
+  pm_ra_mas_yr: 62.78
+  pm_dec_mas_yr: -189.36
+  mag: 0.85
+
+- name: Regulus
+  hip: 49669
+  ra_hours: [10, 8, 22.311]
+  dec_degrees: [11, 58, 1.95]
+  pm_ra_mas_yr: -248.73
+  pm_dec_mas_yr: 5.59
+  mag: 1.35
+
+- name: Spica
+  hip: 65474
+  ra_hours: [13, 25, 11.579]
+  dec_degrees: [-11, 9, 40.75]
+  pm_ra_mas_yr: -42.35
+  pm_dec_mas_yr: -30.67
+  mag: 0.97
+
+- name: Antares
+  hip: 80763
+  ra_hours: [16, 29, 24.459]
+  dec_degrees: [-26, 25, 55.21]
+  pm_ra_mas_yr: -12.11
+  pm_dec_mas_yr: -23.30
+  mag: 1.06
+
+- name: Pollux
+  hip: 37826
+  ra_hours: [7, 45, 18.950]
+  dec_degrees: [28, 1, 34.32]
+  pm_ra_mas_yr: -626.55
+  pm_dec_mas_yr: -45.80
+  mag: 1.14
+
+# The Pleiades are represented by Alcyone (eta Tau), the cluster's brightest member
+# and approximate centre. The cluster spans about 1 deg, hence the wider threshold.
+- name: Pleiades
+  hip: 17702
+  ra_hours: [3, 47, 29.077]
+  dec_degrees: [24, 6, 18.49]
+  pm_ra_mas_yr: 19.34
+  pm_dec_mas_yr: -43.67
+  mag: 1.6
+  conj_threshold_deg: 3.0

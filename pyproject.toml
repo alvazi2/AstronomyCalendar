@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astrocal"
+version = "0.1.0"
+description = "iCalendar feed of naked-eye astronomical events for a fixed location"
+requires-python = ">=3.10"
+dependencies = [
+    "skyfield>=1.49",
+    "numpy",
+    "icalendar>=5.0",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+dev = ["pytest", "jupyter", "pandas", "matplotlib"]
+
+[project.scripts]
+astrocal = "astrocal.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

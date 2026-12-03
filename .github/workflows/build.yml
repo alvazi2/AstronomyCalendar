@@ -1,0 +1,69 @@
+# Daily build of the calendar feed, published with GitHub Pages (SPEC §7.3).
+# One-time setup: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Build feed
+
+on:
+  schedule:
+    - cron: "17 10 * * *"      # daily 10:17 UTC (02:17 PST / 03:17 PDT)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cache JPL ephemeris
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: ephemeris-de440s-v1
+
+      - name: Install
+        run: pip install -e ".[test]"
+
+      - name: Test
+        run: pytest -q
+
+      - name: Build feed
+        run: astrocal --quiet --out site/san-mateo.ics
+
+      - name: Landing page
+        run: |
+          cat > site/index.html <<EOF
+          <!doctype html><meta charset="utf-8"><title>Sky over San Mateo</title>
+          <h1>Sky over San Mateo</h1>
+          <p>Calendar feed: <a href="san-mateo.ics">san-mateo.ics</a></p>
+          <p>Built $(date -u +"%Y-%m-%d %H:%M UTC").</p>
+          EOF
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

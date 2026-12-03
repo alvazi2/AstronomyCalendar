@@ -1,0 +1,76 @@
+# Major meteor showers (SPEC §4.6), from the IMO Meteor Shower Calendar working list.
+# The peak is defined by the solar longitude lambda_sun (J2000.0); the peak *time*
+# is computed for each year, so this file needs no yearly update unless the IMO
+# revises a value.
+#   zhr: zenithal hourly rate at peak; r: population index
+#   radiant: RA/Dec in degrees at the peak
+#   b: activity profile slope, ZHR(λ) = ZHR * 10^(-b |λ - λ_max|), λ in degrees
+#      (b_before / b_after for asymmetric profiles). Approximate values after
+#      Jenniskens (1994, A&A 287, 990); treat them as rough shape parameters.
+# Review annually against https://www.imo.net/resources/calendar/
+- code: QUA
+  name: Quadrantids
+  lambda_sun: 283.15
+  zhr: 80
+  r: 2.1
+  radiant: {ra: 230, dec: 49}
+  b: 2.5
+  note: Sharp peak, only a few hours wide.
+
+- code: LYR
+  name: Lyrids
+  lambda_sun: 32.32
+  zhr: 18
+  r: 2.1
+  radiant: {ra: 271, dec: 34}
+  b: 0.22
+
+- code: ETA
+  name: η-Aquariids
+  lambda_sun: 45.5
+  zhr: 50
+  r: 2.4
+  radiant: {ra: 338, dec: -1}
+  b: 0.08
+  note: Radiant rises only shortly before dawn at northern latitudes.
+
+- code: SDA
+  name: Southern δ-Aquariids
+  lambda_sun: 127.0
+  zhr: 25
+  r: 2.5
+  radiant: {ra: 340, dec: -16}
+  b: 0.09
+
+- code: PER
+  name: Perseids
+  lambda_sun: 140.0
+  zhr: 100
+  r: 2.2
+  radiant: {ra: 48, dec: 58}
+  b: 0.20
+
+- code: ORI
+  name: Orionids
+  lambda_sun: 208.0
+  zhr: 20
+  r: 2.5
+  radiant: {ra: 95, dec: 16}
+  b: 0.12
+
+- code: LEO
+  name: Leonids
+  lambda_sun: 235.27
+  zhr: 15
+  r: 2.5
+  radiant: {ra: 152, dec: 22}
+  b: 0.40   # rough
+
+- code: GEM
+  name: Geminids
+  lambda_sun: 262.2
+  zhr: 150
+  r: 2.6
+  radiant: {ra: 112, dec: 33}
+  b_before: 0.39
+  b_after: 0.81
