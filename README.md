@@ -71,7 +71,20 @@ One-time setup:
 
 The feed is then at `https://alvazi2.github.io/AstronomyCalendar/san-mateo.ics` and is rebuilt daily at 10:17 UTC.
 
-Subscribe in Calendar on the Mac: **File → New Calendar Subscription…**, paste the URL, set **Location: iCloud** (so it syncs to all devices) and **Auto-refresh: Every day**.
+## Subscribing in Calendar (macOS)
+
+The most reliable way is the `webcal://` link. Paste it into Safari's address bar:
+
+```
+webcal://alvazi2.github.io/AstronomyCalendar/san-mateo.ics
+```
+
+Safari hands it to Calendar, which opens the subscription dialog with the URL filled in. There, set:
+
+- **Location: iCloud**, so the calendar syncs to all devices. The location can't be changed later: to change it, unsubscribe and subscribe again. If iCloud isn't offered, enable iCloud calendars under Calendar → Settings → Accounts.
+- **Auto-refresh: Every day**, which matches the daily build.
+
+Entering the `https://` URL under **File → New Calendar Subscription…** also works. Right after the first Pages deployment it can fail with "couldn't connect" for a few minutes, until the site is live.
 
 ## Layout
 
